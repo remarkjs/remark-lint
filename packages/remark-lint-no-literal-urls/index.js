@@ -68,9 +68,9 @@
  * @example
  *   {"name": "not-ok.md", "label": "output", "gfm": true}
  *
- *   1:1-1:29: Unexpected GFM autolink literal, expected regular autolink, add `<` before and `>` after
- *   3:1-3:23: Unexpected GFM autolink literal, expected regular autolink, add `<http://` before and `>` after
- *   5:1-5:19: Unexpected GFM autolink literal, expected regular autolink, add `<mailto:` before and `>` after
+ *   1:1-1:29: Unexpected GFM autolink literal, expected regular autolink (`<https://example.com/mercury/>`) or full link (`[text](url)`)
+ *   3:1-3:23: Unexpected GFM autolink literal, expected regular autolink (`<http://www.example.com/venus/>`) or full link (`[text](url)`)
+ *   5:1-5:19: Unexpected GFM autolink literal, expected regular autolink (`<mailto:earth@mars.planets>`) or full link (`[text](url)`)
  */
 
 /**
@@ -125,10 +125,12 @@ const remarkLintNoLiteralUrls = lintRule(
         // …and it doesn’t start with a marker.
         !asciiPunctuation(value.charCodeAt(start.offset))
       ) {
+        // A regular autolink is not valid MDX, where it is JSX, so the full link is named as the
+        // alternative that works in both syntaxes.
         file.message(
-          'Unexpected GFM autolink literal, expected regular autolink, add ' +
-            (protocol ? '`<' + protocol + '`' : '`<`') +
-            ' before and `>` after',
+          'Unexpected GFM autolink literal, expected regular autolink (`<' +
+            node.url +
+            '>`) or full link (`[text](url)`)',
           {ancestors: [...parents, node], place: node.position}
         )
       }

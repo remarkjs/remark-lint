@@ -37,6 +37,13 @@
  *
  * ## Recommendation
  *
+ * The Markdown syntax tree represents `[x][` and `[x][]` as text when `x`
+ * has no definition. This rule still checks them for undefined references.
+ * It treats `[x][` as a shortcut reference, so `allowShortcutLink` allows it.
+ * `[x][]` is a collapsed reference and can trigger a warning even when
+ * `allowShortcutLink` is enabled.
+ * Escape the opening bracket to write it literally (`\[x][` or `\[x][]`).
+ *
  * Shortcut references use an implicit syntax that could also occur as plain
  * text.
  * To illustrate,

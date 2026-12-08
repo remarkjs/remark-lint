@@ -1,5 +1,5 @@
 /**
- * @import {PluginTuple, Plugin, Preset} from 'unified'
+ * @import {PluginTuple, Pluggable, Plugin, Preset} from 'unified'
  * @import {PackageJson} from 'type-fest'
  */
 
@@ -277,6 +277,7 @@ async function addPreset(name) {
   let index = -1
 
   while (++index < plugins.length) {
+    /** @type {Pluggable} */
     const plugin = plugins[index]
     /** @type {Plugin<[unknown]>} */
     let pluginFunction
